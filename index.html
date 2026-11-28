@@ -217,12 +217,12 @@ section.dash{padding:0}
 .seg button{border:0;background:#fff;padding:7px 14px;font-size:13px;cursor:pointer;color:var(--ink);font-family:inherit}
 .seg button.on{background:var(--navy);color:#fff}
 .dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-bottom:20px;align-items:start}
-.dcard{padding:18px 20px;margin-bottom:0}
+.dcard{padding:18px 20px;margin-bottom:0;min-width:0}
 .dgrid .dcard{margin-bottom:0}
 .dtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .dcard h3{margin:0;font-size:17px;color:var(--navy)}
 .dcard .dm{font-size:12.5px;color:var(--mute)}
-.dtiles{margin-top:4px}
+.dtiles{margin-top:4px;grid-template-columns:repeat(7,minmax(0,1fr))}.dtile{min-width:0;overflow:hidden}.dtile small{white-space:nowrap}
 .dtile{font-size:15px;transition:background .4s,color .4s,transform .12s,box-shadow .2s;font-family:inherit}
 .dtile small{display:block !important;font-size:10px;opacity:.92;font-weight:600;margin-top:1px}
 .dtile:hover{background:none}
@@ -266,11 +266,73 @@ table.dt{border-collapse:separate;border-spacing:0;width:100%;min-width:840px;fo
 .dsrc{margin-top:18px;font-size:12.5px;color:var(--mute)}.dsrc p{margin:0 0 5px}.dsrc p.dnote{color:var(--ink);font-weight:600;margin-top:8px}
 html.still .spark .sp{stroke-dashoffset:0}html.still .spark .sd{opacity:1}html.still .dbar{transform:none}html.still .dval,html.still .dend{opacity:1}
 @media(prefers-reduced-motion:reduce){.spark .sp{stroke-dashoffset:0}.spark .sd{opacity:1}.dbar{transform:none}.dval,.dend{opacity:1}}
-@media(max-width:900px){.dgrid{grid-template-columns:1fr}.dkpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dkpi:last-child{grid-column:1/-1}.dkpi b{font-size:26px}.dhead{padding:44px 0 40px}.dtile small{font-size:9px}.dtile{font-size:13px}.tiles.dtiles{gap:5px}}
+@media(max-width:900px){.dgrid{grid-template-columns:minmax(0,1fr)}.dkpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dkpi:last-child{grid-column:1/-1}.dkpi b{font-size:26px}.dhead{padding:44px 0 40px}.dtile small{font-size:9px}.dtile{font-size:13px}.tiles.dtiles{gap:5px}}
+/* grouped measure selector, table tabs, source details */
+.dsel{align-items:flex-start}
+.dgroups{flex:1 1 560px;min-width:0;display:grid;gap:9px}
+.dgrp{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 12px;align-items:start}
+.dgl2{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:700;padding-top:7px}
+.dgc{display:flex;gap:6px 8px;flex-wrap:wrap}
+.dgc .chip{font-family:inherit}
+.chip:focus-visible,.seg button:focus-visible,.dt th button:focus-visible,.dproj summary:focus-visible,.dsrc summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.seg button[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.dt th{min-width:92px}.dt th:first-child{min-width:150px}
+.dt td.na{color:var(--mute)}
+.dsrc details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.dsrc summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.dsrc ul{margin:8px 0 0;padding-left:18px}.dsrc li{margin:0 0 4px}
+.dsrc .ms{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:2px 18px;margin-top:10px;font-size:12px}
+.dsrc .ms b{color:var(--navy)}
+/* projects and foreign investment */
+.dproj{margin-bottom:26px}
+.dproj[hidden]{display:none}
+.dproj .dcard{margin-bottom:20px}
+.dproj .dgrid{margin-bottom:0}
+.dproj .dgrid.one{grid-template-columns:minmax(0,1fr)}
+.dph h3{font-size:22px;margin:0 0 6px;color:var(--navy)}
+.dcallout{background:var(--sand);border-left:4px solid var(--teal);border-radius:0 8px 8px 0;padding:11px 14px;font-size:13.5px;margin:0 0 18px;color:var(--ink)}
+.dpt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,1.6fr);gap:6px 18px;align-items:center}
+.dpt .hd{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:700;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.dpr{display:contents}
+.dpr>*{padding:9px 0;border-bottom:1px solid var(--line);min-width:0}
+.dpr.hl>*,.prow.hl{background:rgba(166,214,79,.16)}
+.dpn{font-weight:700;color:var(--navy);font-size:14px}
+.dpn small{display:block;font-weight:500;color:var(--mute);font-size:12px;line-height:1.35}
+.dpn a,.dps a{color:var(--teal);font-weight:600}
+.dpv{font-size:13px;font-variant-numeric:tabular-nums}
+.dpv b{font-size:15px;color:var(--ink)}
+.sr,.dpv .pl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dpv .pl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.dpv .track{margin-top:5px;height:10px}
+.dpv .fill{transform-origin:left center;transform:scaleX(0);transition:transform .6s cubic-bezier(.2,.7,.2,1);background:var(--teal)}
+.dpv.j .fill{background:var(--navy2)}
+.dproj.go .fill{transform:none}
+.np{color:var(--mute);font-style:italic;font-size:13px}
+.dpx{grid-column:1/-1;padding:0 0 8px !important;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+.dpx summary{cursor:pointer;color:var(--teal);font-weight:600;width:max-content;max-width:100%}
+.dpx p{margin:6px 0 0}
+.dpx q{color:var(--ink)}
+.tg{display:inline-block;background:#fff4c2;color:#5a4500;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700;margin-left:6px;vertical-align:middle}
+.prows{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.prow{display:grid;grid-template-columns:minmax(0,118px) minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 4px;font-size:13px;border-bottom:1px solid var(--line);cursor:pointer}
+.prow .tr2{height:12px;background:#e8ecf1;border-radius:4px;overflow:hidden}
+.prow .fill{display:block;transform-origin:left center;transform:scaleX(0);transition:transform .6s cubic-bezier(.2,.7,.2,1);background:var(--teal)}
+.dproj.go .prow .fill{transform:none}
+.prow .pv{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.prow .pv small{display:block;font-weight:500;color:var(--mute);font-size:11px}
+.prow.hl .fill{background:var(--navy)}
+.pnone{font-size:12.5px;color:var(--mute);margin-top:10px}
+.psrc{font-size:12px;color:var(--mute)}.psrc p{margin:0 0 5px}
+html.still .dproj .fill,html.still .dproj .prow .fill{transform:none}
+@media(prefers-reduced-motion:reduce){.dproj .fill{transform:none}}
+@media(max-width:900px){.dgrp{grid-template-columns:1fr}.dgl2{padding-top:2px}.dproj .dgrid{grid-template-columns:minmax(0,1fr)}
+ .dpt{grid-template-columns:1fr;gap:0}.dpt .hd{display:none}.dpr{display:block;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:#fff}.dpr>*{border-bottom:0;padding:4px 0}.dpr.hl{background:rgba(166,214,79,.16)}.dpr.hl>*{background:none}
+ .dpv .pl{position:static;width:auto;height:auto;overflow:visible;clip:auto;display:block;white-space:normal}.dpx{padding:2px 0 0 !important}.dsrc .ms{grid-template-columns:1fr}.prow{grid-template-columns:minmax(0,92px) minmax(0,1fr) auto}}
 </style>
 </head>
 <body>
-<div class="demo">Concept demonstration prepared by Camoin Associates for the Southern Economic Development Council. Figures are indicative placeholders and site listings are samples. Not a live SEDC website.</div>
+<div class="demo">Concept demonstration prepared by Camoin Associates for the Southern Economic Development Council. Dashboard figures are published data with sources shown. Site listings and sector text are samples. Not a live SEDC website.</div>
 <header><div class="wrap">
   <a class="logo" href="#top">The American <span>South</span></a>
   <nav><a href="#why">Why the South</a><a href="#industries">Industries</a><a href="#states">State Profiles</a><a href="#dashboard">Dashboard</a><a href="#compare">Compare</a><a href="#sites">Sites</a><a href="#investors">International Investors</a><a href="#frontdesk">Front Desk</a><a href="#connect">Connect</a></nav>
@@ -330,12 +392,12 @@ html.still .spark .sp{stroke-dashoffset:0}html.still .spark .sd{opacity:1}html.s
   <div class="dhead"><div class="wrap">
     <div class="eyebrow">Economic dashboard</div>
     <h2>The region in numbers</h2>
-    <p class="sub">Population, labor force, jobs, output and income for the 17 states and the District of Columbia, compared across the region and with the United States.</p>
+    <p class="sub">Population, workforce, jobs, output, income, business activity, pay and costs for the 17 states and the District of Columbia, compared across the region and with the United States.</p>
     <p class="asof" id="dasof"></p>
     <div class="dkpis" id="dkpis"></div>
   </div></div>
   <div class="wrap dbody">
-    <div class="dsel"><div class="dchips" id="dsel" role="group" aria-label="Choose a metric"></div><div class="seg" id="dview" role="group" aria-label="Choose a view"><button type="button" data-v="latest" class="on" aria-pressed="true">Latest value</button><button type="button" data-v="change" aria-pressed="false">5-year change</button></div></div>
+    <div class="dsel"><div class="dgroups" id="dsel" role="group" aria-label="Choose a measure"></div><div class="seg" id="dview" role="group" aria-label="Choose a view"><button type="button" data-v="latest" class="on" aria-pressed="true">Latest value</button><button type="button" data-v="change" aria-pressed="false">5-year change</button></div></div>
     <div class="dgrid">
       <div class="card dcard">
         <div class="dtop"><h3 id="dmt">Map</h3><span class="dm" id="dmm"></span></div>
@@ -355,10 +417,18 @@ html.still .spark .sp{stroke-dashoffset:0}html.still .spark .sd{opacity:1}html.s
       <div id="dtsvg"></div>
       <div class="dcap" id="dtcap"></div>
     </div>
+    <div class="dproj" id="dproj" hidden aria-label="Projects and foreign investment">
+      <div class="dph"><h3>Projects and foreign investment</h3>
+        <p class="dcallout" id="dpcall">These are each state's own published figures. Periods and definitions differ from state to state, so they are not ranked against each other and are not added together.</p></div>
+      <div class="card dcard" id="dpa"></div>
+      <div class="dgrid" id="dpg"><div class="card dcard" id="dpb"></div><div class="card dcard" id="dpc"></div></div>
+      <div class="psrc" id="dpsrc"></div>
+    </div>
     <div class="card dcard dtable">
       <div class="dtop"><h3>All jurisdictions, latest values</h3><button type="button" class="btn sm line" id="dcsv">Download CSV</button></div>
-      <div class="twrap"><table class="dt" id="dt"></table></div>
-      <div class="dcap">Select a column heading to sort. Select a row to highlight a state above.</div>
+      <div class="dtabs" id="dtabs" role="group" aria-label="Choose which measures the table shows"></div>
+      <div class="twrap" tabindex="0" role="region" aria-label="Table of all measures, scrolls sideways on narrow screens"><table class="dt" id="dt"></table></div>
+      <div class="dcap">Select a column heading to sort. Select a row to highlight a state above. The first column stays in view while the table scrolls sideways. The CSV download always includes every measure.</div>
     </div>
     <div class="dsrc" id="dsrc"></div>
   </div>
@@ -369,7 +439,7 @@ html.still .spark .sp{stroke-dashoffset:0}html.still .spark .sd{opacity:1}html.s
   <h2>Put states side by side</h2>
   <p class="sub">Choose up to three. Consultants can download the table; every value links to its source.</p>
   <div class="cmp">
-    <div><select id="c1"></select><select id="c2"></select><select id="c3"></select><div class="note">Indicative figures for layout. Live values come from the Census Bureau, Bureau of Labor Statistics and Energy Information Administration.</div></div>
+    <div><select id="c1"></select><select id="c2"></select><select id="c3"></select><div class="note" id="cmpnote">Indicative figures for layout. Live values come from the Census Bureau, Bureau of Labor Statistics and Energy Information Administration.</div></div>
     <div class="bars" id="bars"></div>
   </div>
 </div></section>
@@ -509,11 +579,11 @@ function imgFor(sec){const t=sec.toLowerCase();
   if(/logist|data|maritime|trade/.test(t))return "logistics";return "hero";}
 const SITEIMG=["site1","site2","site4","site1","site3","site2","site1","site4","site3","site2","site3","site4"];
 let firstTiles=true;
-let cur="TN", layer="none";
+let cur="TN", layer="none", REALPOWER=false;
 const LAY={none:"None",pop:"Population",lf:"Labor force",kwh:"Power cost"};
 function tiles(){
   const t=$("tiles");t.innerHTML="";
-  const max={pop:Math.max(...keys.map(k=>S[k].pop)),lf:Math.max(...keys.map(k=>S[k].lf)),kwh:10.5};
+  const max={pop:Math.max(...keys.map(k=>S[k].pop)),lf:Math.max(...keys.map(k=>S[k].lf)),kwh:Math.max(...keys.map(k=>S[k].kwh))};
   keys.forEach(k=>{const s=S[k],b=document.createElement("button");
     b.className="tile"+(s.w?" wide":"")+(k===cur?" on":"");
     b.style.gridColumn=(s.c[0]+1)+(s.w?" / span 2":"");b.style.gridRow=s.c[1]+1;
@@ -531,7 +601,7 @@ function profile(){const s=S[cur],n=SITES.filter(x=>x[1]===cur).length;
   <div class="lbl">Leading sectors</div><div class="tags">${s.sec.map(x=>`<span class="tag">${x}</span>`).join("")}</div>
   <div class="lbl">Anchor employers and assets</div><p>${s.anc}</p>
   <div class="lbl">Logistics</div><p>${s.log}</p>
-  <div class="src">Indicative figures for the concept. Live values: US Census Bureau, BLS and EIA, with the release date shown.</div>
+  <div class="src">${REALPOWER?`Population (Census Bureau), labor force (BLS) and industrial electricity price (EIA) are published figures, dated in the dashboard. Sectors, anchors and logistics text are samples for the concept.`:`Indicative figures for the concept. Live values: US Census Bureau, BLS and EIA, with the release date shown.`}</div>
   <div class="row"><a class="btn sm" href="#sites" onclick="$('fstate').value='${cur}';sites()">Featured sites (${n})</a><a class="btn sm line" href="#compare" onclick="$('c1').value='${cur}';bars()">Compare</a><a class="btn sm line" href="#connect" onclick="$('inqstate').value='${s.n}'">Contact the state team</a></div>`;}
 function opts(){["c1","c2","c3"].forEach((id,i)=>{$(id).innerHTML=(i===2?"<option value=''>Add a third state</option>":"")+keys.map(k=>`<option value="${k}">${S[k].n}</option>`).join("");});
   $("c1").value="TN";$("c2").value="GA";$("c3").value="";
@@ -554,7 +624,7 @@ function answer(q){const t=q.toLowerCase();
   if(/site|acre|rail|megasite|certified/.test(t)){const m=t.match(/(\d[\d,]*)\s*\+?\s*acre/),min=m?+m[1].replace(/,/g,""):0,r=/rail/.test(t);
     let L=SITES.filter(x=>x[2]>=min&&(!r||x[3])&&(!named.length||named.includes(x[1])));
     return L.length?"Sample sites that match"+(min?" ("+min+"+ acres"+(r?", rail served":"")+")":"")+":\n"+L.slice(0,6).map(x=>"• "+x[0]+", "+S[x[1]].n+", "+x[2].toLocaleString()+" acres").join("\n")+"\nSee Sites and Properties for filters.":"No sample sites match that. I can pass your requirements to the SEDC team through the Connect form.";}
-  if(/electric|power|energy|kwh/.test(t)){const L=[...keys].sort((a,b)=>S[a].kwh-S[b].kwh).slice(0,4);return "Lowest indicative industrial electricity prices in this demo:\n"+L.map(k=>"• "+S[k].n+": "+S[k].kwh+"¢ per kWh").join("\n")+"\nLive figures come from the US Energy Information Administration.";}
+  if(/electric|power|energy|kwh/.test(t)){const L=[...keys].sort((a,b)=>S[a].kwh-S[b].kwh).slice(0,4);return (REALPOWER?"Lowest average industrial electricity prices among the 18 jurisdictions ("+((E&&E.us.elec&&E.us.elec.period)||"latest year")+"):\n":"Lowest indicative industrial electricity prices in this demo:\n")+L.map(k=>"• "+S[k].n+": "+S[k].kwh+"¢ per kWh").join("\n")+"\n"+(REALPOWER?"Source: US Energy Information Administration.":"Live figures come from the US Energy Information Administration.");}
   if(/compare|versus| vs /.test(t)&&named.length>=2)return named.slice(0,3).map(k=>S[k].n+": population "+S[k].pop+"M, labor force "+S[k].lf+"M, power "+S[k].kwh+"¢").join("\n")+"\nOpen the Compare tool for charts.";
   if(named.length){const s=S[named[0]];return s.n+": "+s.pos+"\nLeading sectors: "+s.sec.join(", ")+".\nAnchors: "+s.anc+".";}
   const sec=keys.filter(k=>S[k].sec.some(x=>x.toLowerCase().split(/[ ,]+/).some(w=>w.length>4&&t.includes(w.slice(0,6)))));
@@ -615,7 +685,7 @@ const E=(window.ECON&&window.ECON.states&&window.ECON.region&&window.ECON.metric
 const NOANIM=STILL||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
 const MI={};if(E)E.metrics.forEach(m=>MI[m.id]=m);
 const KP=["pop","lf","emp","mfg","gdp"],PAL=["#e3f2f0","#a9dad4","#5db9b2","#0b7a82","#0a4f5e"],TXT=["#1c2733","#1c2733","#10262e","#ffffff","#ffffff"],COL=["#0b7a7a","#b85c00","#5b3fa0","#1f5fbf"];
-const D={m:"pop",view:"latest",hl:"TX",hv:null,mode:"actual",sel:["TX","FL","GA","NC"],sort:{c:"pop",d:-1},shown:NOANIM};
+const D={m:"pop",view:"latest",hl:"TX",hv:null,mode:"actual",sel:["TX","FL","GA","NC"],sort:{c:"pop",d:-1},tcat:"all",shown:NOANIM};
 const TW={};
 function tween(key,ms,fn){if(NOANIM){fn(1);return;}const id=TW[key]=(TW[key]||0)+1,t0=performance.now();(function f(n){if(TW[key]!==id)return;const t=Math.min(1,Math.max(0,(n-t0)/ms));fn(1-Math.pow(1-t,3));if(t<1)requestAnimationFrame(f);})(t0);}
 function econApply(){
@@ -623,10 +693,12 @@ function econApply(){
   try{
     keys.forEach(k=>{const st=E.states[k];if(!st)return;
       if(st.pop&&st.pop.latest!=null){const v=st.pop.latest/1000;S[k].pop=v>=1?+v.toFixed(1):+v.toFixed(2);}
-      if(st.lf&&st.lf.latest!=null){const v=st.lf.latest/1000;S[k].lf=v>=1?+v.toFixed(1):+v.toFixed(2);}});
+      if(st.lf&&st.lf.latest!=null){const v=st.lf.latest/1000;S[k].lf=v>=1?+v.toFixed(1):+v.toFixed(2);}
+      if(st.elec&&st.elec.latest!=null){S[k].kwh=st.elec.latest;REALPOWER=true;}});
     const rp=E.region.metrics.pop,rl=E.region.metrics.lf,kp=document.querySelectorAll(".hero .kpi");
     if(rp&&rp.latest!=null&&kp[0]){kp[0].querySelector("b").dataset.count=Math.round(rp.latest/1000);kp[0].querySelector("span").textContent="million residents (Census Bureau)";}
     if(rl&&rl.latest!=null&&kp[1]){kp[1].querySelector("b").dataset.count=Math.round(rl.latest/1000);kp[1].querySelector("span").textContent="million in the labor force (BLS)";}
+    const cn=document.getElementById("cmpnote");if(cn&&REALPOWER)cn.textContent="Population is from the Census Bureau, labor force from the Bureau of Labor Statistics and industrial electricity prices from the Energy Information Administration. Periods are shown in the dashboard above.";
   }catch(e){}
 }
 function nm(k){return k==="DC"?"D.C.":S[k].n;}
@@ -635,18 +707,26 @@ function fv(m,v,long){
   if(v==null||isNaN(v))return "n/a";
   const f=MI[m].fmt;
   if(f==="rate")return v.toFixed(1)+"%";
+  if(f==="index")return v.toFixed(1);
+  if(f==="usd2")return "$"+v.toFixed(2);
+  if(f==="usd0")return "$"+fnum(v);
+  if(f==="cents")return v.toFixed(2)+"\u00a2";
+  if(f==="count")return long?fnum(v):(v>=1e6?(v/1e6).toFixed(2)+"M":v>=1e5?Math.round(v/1e3)+"K":v>=1e3?(v/1e3).toFixed(1)+"K":String(Math.round(v)));
   if(f==="people")return long?fnum(v):(v>=1000?(v/1000).toFixed(1)+"M":Math.round(v)+"K");
   if(f==="usd_m"){if(long)return "$"+fnum(v);return v>=1e6?"$"+(v/1e6).toFixed(2)+"T":v>=1e3?"$"+(v/1e3).toFixed(v>=1e5?0:1)+"B":"$"+Math.round(v)+"M";}
   return long?"$"+fnum(v):"$"+(v/1000).toFixed(1)+"K";
 }
-function fc(m,v){if(v==null||isNaN(v))return "n/a";const r=Math.round(Math.abs(v)*10)/10;return (r===0?"":(v>0?"+":"-"))+r.toFixed(1)+(m==="ur"?" pts":"%");}
+function fc(m,v){if(v==null||isNaN(v))return "n/a";const r=Math.round(Math.abs(v)*10)/10;return (r===0?"":(v>0?"+":"-"))+r.toFixed(1)+((MI[m].chg==="pts"||m==="ur")?" pts":"%");}
 function cv(k,m){return k==="US"?E.us[m]:k==="REG"?E.region.metrics[m]:(E.states[k]&&E.states[k][m])||null;}
 function V(k,m,view){const e=cv(k,m);if(!e)return null;const x=view==="change"?(m==="rgdp"?e.cagr5:e.change5):e.latest;return x==null?null:x;}
 function fr(m,v){return MI[m].fmt==="usd"?fv(m,v,true):fv(m,v);}
 function fview(m,v,view,long){return view==="change"?fc(m,v):(long?fr(m,v):fv(m,v));}
-function per(m){return E.us[m]?E.us[m].period:"";}
+function per(m){return (MI[m]&&MI[m].period)||(E.us[m]?E.us[m].period:"");}
 function viewTitle(){const m=D.m,i=MI[m];return D.view==="change"?(m==="rgdp"?i.label+", average annual growth over 5 years":i.label+", 5-year change"):i.label+", "+per(m);}
-function viewMeta(){const m=D.m,i=MI[m];return D.view==="change"?(m==="ur"?"Percentage points, to "+per(m):(m==="rgdp"?"Compound annual rate, to ":"Percent, to ")+per(m)):i.unit+"; "+i.periodNote;}
+function viewMeta(){const m=D.m,i=MI[m],pm=per(m),tw=/^12 months/.test(pm);
+  if(D.view!=="change")return i.unit+"; "+i.periodNote;
+  if(MI[m].chg==="pts"||m==="ur")return (m==="rpp"?"Index points (U.S. = 100), to ":"Percentage points, to ")+pm;
+  return tw?"Percent, "+pm+" against the 12 months five years earlier":(m==="rgdp"?"Compound annual rate, to ":"Percent, to ")+pm;}
 function escA(s){return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");}
 function goSvg(svg){if(!svg)return;if(NOANIM||D.shown){if(NOANIM)svg.classList.add("go");else requestAnimationFrame(()=>requestAnimationFrame(()=>svg.classList.add("go")));}}
 
@@ -664,8 +744,11 @@ function runKPI(){$("dkpis").classList.add("go");document.querySelectorAll("#dkp
 
 /* Metric selector and view toggle */
 function selUI(){
-  $("dsel").innerHTML=E.metrics.map(m=>`<button type="button" class="chip${m.id===D.m?" on":""}" data-m="${m.id}" aria-pressed="${m.id===D.m}">${m.short}</button>`).join("");
-  document.querySelectorAll("#dview button").forEach(b=>{const on=b.dataset.v===D.view;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);if(b.dataset.v==="change")b.textContent=D.m==="rgdp"?"5-year annual growth":"5-year change";});
+  const cats=E.cats||[...new Set(E.metrics.map(m=>m.cat||"Measures"))];
+  $("dsel").innerHTML=cats.map((c,i)=>{const ms=E.metrics.filter(m=>(m.cat||"Measures")===c);if(!ms.length)return "";
+    return `<div class="dgrp" role="group" aria-labelledby="dgl${i}"><span class="dgl2" id="dgl${i}">${escA(c)}</span><div class="dgc">${ms.map(m=>`<button type="button" class="chip${m.id===D.m?" on":""}" data-m="${m.id}" aria-pressed="${m.id===D.m}">${escA(m.short)}</button>`).join("")}</div></div>`;}).join("");
+  if(MI[D.m].hasChange===false&&D.view==="change")D.view="latest";
+  document.querySelectorAll("#dview button").forEach(b=>{const on=b.dataset.v===D.view;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);if(b.dataset.v==="change")b.textContent=D.m==="rgdp"?"5-year annual growth":"5-year change";if(b.dataset.v==="change")b.setAttribute("aria-disabled",MI[D.m].hasChange===false);});
 }
 
 /* Tile map */
@@ -701,7 +784,8 @@ function rank(){
   arr.forEach((d,i)=>{const y=top+i*rh,neg=d.v<0,bx=neg?x(d.v):x0,bw=Math.max(1.5,Math.abs(x(d.v)-x0)),tx=neg?x0+6:x(d.v)+6;
     h+=`<g class="drow" data-k="${d.k}"><rect class="hit" x="0" y="${y}" width="${W}" height="${rh}"/><text class="dl" x="${L-8}" y="${y+rh/2+4}" text-anchor="end">${nm(d.k)}</text><rect class="dbar" x="${bx.toFixed(1)}" y="${y+4}" width="${bw.toFixed(1)}" height="${rh-8}" rx="3" style="transform-origin:${neg?"right":"left"} center;transition-delay:${i*8}ms"/><text class="dval" x="${tx.toFixed(1)}" y="${y+rh/2+4}">${fview(m,d.v,v,true)}</text></g>`;});
   if(showUS){const ux=x(us),lx=Math.min(W-52,Math.max(L+36,ux));h+=`<line class="dusl" x1="${ux.toFixed(1)}" x2="${ux.toFixed(1)}" y1="${top-12}" y2="${H-6}"/><text class="dust" x="${lx.toFixed(1)}" y="${top-18}" text-anchor="middle">U.S. ${fview(m,us,v,true)}</text>`;}
-  box.innerHTML=h+"</svg>";goSvg(box.firstChild);
+  const nov=keys.filter(k=>V(k,m,v)==null);
+  box.innerHTML=h+"</svg>"+(nov.length?`<p class="note" style="margin:8px 0 0">No value published at the source for ${nov.map(nm).join(", ")}.</p>`:"");goSvg(box.firstChild);
 }
 
 /* Trend chart */
@@ -743,9 +827,10 @@ function trend(){
   const ov=$("dov");ov.addEventListener("pointermove",mv);ov.addEventListener("pointerdown",mv);ov.addEventListener("pointerleave",()=>showAt(null));
   readTr(y1);goSvg(svg);
   if(D.shown&&!NOANIM)tween("trend",650,t=>{const c=$("dclipr");if(c)c.setAttribute("width",W*t);});
-  const lc=(MI.lf&&E.region.metrics.lf&&E.region.metrics.lf.hist.length)?E.region.metrics.lf.hist[E.region.metrics.lf.hist.length-1][0]:y1;
-  $("dtcap").textContent="Annual values. Labor force, unemployment and jobs are calendar-year averages through "+lc+"; population, output and income are annual estimates. The dashed lines are the regional "+(MI[m].kind==="level"?"and U.S. indexes":"and U.S. values")+".";
-  if(MI[m].kind==="level"&&!idx)$("dtcap").textContent=$("dtcap").textContent.replace(" The dashed lines are the regional and U.S. indexes."," Switch to Indexed to compare growth against the region and the U.S.");
+  const hk=MI[m].hist,ye=ser.length?ser[0].pts[ser[0].pts.length-1][0]:y1,hasR=!!cv("REG",m),hasU=!!cv("US",m),dl=[hasR&&"regional",hasU&&"U.S."].filter(Boolean).join(" and "),showDash=idx||MI[m].kind!=="level";
+  const base=hk==="avg"?"Calendar-year averages of monthly values through "+ye+".":hk==="sum"?"Calendar-year totals through "+ye+"; the map, ranking and table use the trailing 12 months.":"Annual values through "+ye+".";
+  const no=D.sel.filter(k=>!cv(k,m)||!(cv(k,m).hist||[]).length).map(nm);
+  $("dtcap").textContent=base+(dl?(showDash?" The dashed lines are the "+dl+(idx?" indexes.":" values."):" Switch to Indexed to compare growth against the "+dl+" lines."):"")+(no.length?" No data at the source for "+no.join(", ")+".":"");
 }
 function readTr(y){
   if(!D.tr){return;}const t=D.tr;
@@ -759,39 +844,114 @@ function tableRows(){
   rows.sort((a,b)=>{if(c==="name")return d*a.name.localeCompare(b.name);if(a.val==null)return 1;if(b.val==null)return -1;return d*(a.val-b.val);});
   return rows;
 }
+const UT={people:"thousands",usd_m:"$ millions",usd:"$",rate:"%",count:"count",usd2:"$ per hour",usd0:"$ per week",cents:"cents per kWh",index:"index, U.S. = 100"};
+function visM(){return D.tcat==="all"?E.metrics:E.metrics.filter(m=>(m.cat||"Measures")===D.tcat);}
+function tabsUI(){
+  const cats=E.cats||[...new Set(E.metrics.map(m=>m.cat||"Measures"))];
+  $("dtabs").innerHTML=[["all","All measures"]].concat(cats.map(c=>[c,c])).map(([v,l])=>`<button type="button" class="chip sm${v===D.tcat?" on":""}" data-c="${escA(v)}" aria-pressed="${v===D.tcat}">${escA(l)}</button>`).join("");
+}
 function table(){
-  const c=D.sort.c,d=D.sort.d,ut={people:"thousands",usd_m:"$ millions",usd:"$",rate:"%"};
-  let h=`<thead><tr><th scope="col" aria-sort="${c==="name"?(d>0?"ascending":"descending"):"none"}"><button type="button" data-s="name">Jurisdiction</button></th>`+E.metrics.map(m=>`<th scope="col" aria-sort="${c===m.id?(d>0?"ascending":"descending"):"none"}"><button type="button" data-s="${m.id}">${m.short}</button><small>${ut[m.fmt]}, ${per(m.id)}</small></th>`).join("")+"</tr></thead><tbody>";
-  tableRows().forEach(r=>{h+=`<tr data-k="${r.k}"><td>${S[r.k].n}</td>`+E.metrics.map(m=>`<td>${fv(m.id,V(r.k,m.id,"latest"),true)}</td>`).join("")+"</tr>";});
-  h+=`<tr class="ref"><td>The American South</td>`+E.metrics.map(m=>`<td>${fv(m.id,V("REG",m.id,"latest"),true)}</td>`).join("")+`</tr><tr class="ref"><td>United States</td>`+E.metrics.map(m=>`<td>${fv(m.id,V("US",m.id,"latest"),true)}</td>`).join("")+"</tr></tbody>";
+  const c=D.sort.c,d=D.sort.d,vm=visM();
+  let h=`<thead><tr><th scope="col" aria-sort="${c==="name"?(d>0?"ascending":"descending"):"none"}"><button type="button" data-s="name">Jurisdiction</button></th>`+vm.map(m=>`<th scope="col" aria-sort="${c===m.id?(d>0?"ascending":"descending"):"none"}"><button type="button" data-s="${m.id}">${escA(m.short)}</button><small>${UT[m.fmt]}, ${escA(per(m.id))}</small></th>`).join("")+"</tr></thead><tbody>";
+  const cell=(k,m)=>{const v=V(k,m.id,"latest");return v==null?`<td class="na" title="${k==="REG"?"Not totaled for the region":"No value published at the source"}">${k==="REG"?"Not totaled":"n/a"}</td>`:`<td>${fv(m.id,v,true)}</td>`;};
+  tableRows().forEach(r=>{h+=`<tr data-k="${r.k}"><td>${S[r.k].n}</td>`+vm.map(m=>cell(r.k,m)).join("")+"</tr>";});
+  h+=`<tr class="ref"><td>The American South</td>`+vm.map(m=>cell("REG",m)).join("")+`</tr><tr class="ref"><td>United States</td>`+vm.map(m=>{const v=V("US",m.id,"latest");return v==null?`<td class="na" title="No U.S. series">n/a</td>`:`<td>${fv(m.id,v,true)}</td>`;}).join("")+"</tr></tbody>";
+  $("dt").style.minWidth=Math.max(840,160+vm.length*104)+"px";
   $("dt").innerHTML=h;paintHL();
 }
+function via(a,ds){return /Energy Information/.test(a)?"Retrieved from the EIA website, "+ds:"Retrieved via FRED, Federal Reserve Bank of St. Louis, "+ds;}
+function dstr(){const dt=new Date(E.retrieved+"T12:00:00");return isNaN(dt)?E.retrieved:dt.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});}
+function regText(){
+  const g={sum:[],wavg:[],none:[]};E.metrics.forEach(m=>{(g[m.reg]||g.none).push(m);});
+  const nms=a=>a.map(m=>m.short).join(", ");
+  return "Regional values are sums of the 18 jurisdictions for "+nms(g.sum)+"; weighted averages for "+g.wavg.map(m=>m.short+" ("+(m.regNote||"weighted").replace(/^Weighted by /,"weighted by ").replace(/^Regional rate is /,"")+")").join(", ")+"; and not totaled for "+nms(g.none)+", because medians, pay, price indexes and prices need weights that are not in the data set.";
+}
 function csv(){
-  const q=s=>/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s,ut={people:"thousands",usd_m:"$ millions",usd:"$",rate:"percent"};
-  const rows=[["Jurisdiction"].concat(E.metrics.map(m=>m.label+" ("+ut[m.fmt]+"; "+per(m.id)+")"))];
+  const q=s=>/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s,ds=dstr();
+  const rows=[["Jurisdiction"].concat(E.metrics.map(m=>m.label+" ("+m.unit+"; "+per(m.id)+")"))];
   const row=(n,k)=>[n].concat(E.metrics.map(m=>{const v=V(k,m.id,"latest");return v==null?"":v;}));
-  keys.forEach(k=>rows.push(row(S[k].n,k)));rows.push(row("The American South (regional total or weighted average)","REG"));rows.push(row("United States","US"));
-  rows.push([]);Object.entries(srcByAgency()).forEach(([a,l])=>rows.push([a+": "+l.join(", ")+". Retrieved via FRED, Federal Reserve Bank of St. Louis, "+E.retrieved+"."]));
-  const txt="﻿"+rows.map(r=>r.map(x=>q(String(x))).join(",")).join("\r\n")+"\r\n";
+  keys.forEach(k=>rows.push(row(S[k].n,k)));rows.push(row("The American South (regional total or weighted average; blank = not totaled)","REG"));rows.push(row("United States (blank = no U.S. series)","US"));
+  rows.push([]);Object.entries(srcByAgency()).forEach(([a,l])=>rows.push([a+": "+l.join(", ")+". "+via(a,ds)+"."]));
+  rows.push([regText()]);rows.push(["A blank cell means no value was published at the source or the value is not totaled for the region."]);
+  (E.notes||[]).forEach(n=>rows.push([n]));
+  const txt="\ufeff"+rows.map(r=>r.map(x=>q(String(x))).join(",")).join("\r\n")+"\r\n";
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/csv;charset=utf-8"}));a.download="american-south-economic-data.csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 function srcByAgency(){const ag={};E.metrics.forEach(m=>{(ag[m.agency]=ag[m.agency]||[]).push(m.short+" ("+per(m.id)+")");});return ag;}
 function srcNote(){
-  const dt=new Date(E.retrieved+"T12:00:00"),ds=isNaN(dt)?E.retrieved:dt.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
-  $("dsrc").innerHTML=Object.entries(srcByAgency()).map(([a,l])=>`<p><b>${a}</b>: ${l.join(", ")}. Retrieved via FRED, Federal Reserve Bank of St. Louis, ${ds}.</p>`).join("")+`<p>Regional values are sums of the 18 jurisdictions, except unemployment (weighted by labor force), per capita income (weighted by population) and median household income (not totaled).</p><p class="dnote">Unlike other figures on this concept, the dashboard uses published data.</p>`;
-  $("dasof").innerHTML=`Data as of <b>${per("lf")}</b> for labor force, unemployment and jobs, and <b>${per("pop")}</b> for population, output and income. Retrieved ${ds} via FRED, Federal Reserve Bank of St. Louis.`;
+  const ds=dstr();
+  const det=E.metrics.map(m=>`<b>${escA(m.short)}</b><span>${escA(m.agency)}. Series ${escA(m.fred)}. ${escA(m.freq)}, ${escA(m.periodNote)}; latest ${escA(per(m.id))}. ${E.us[m.id]?"U.S. comparison shown.":"No U.S. comparison."} ${m.reg==="sum"?"Regional total is a sum.":(m.reg==="wavg"?"Regional value is a weighted average.":"Regional value not computed.")}${m.regNote?" "+escA(m.regNote)+".":""}</span>`).join("");
+  $("dsrc").innerHTML=Object.entries(srcByAgency()).map(([a,l])=>`<p><b>${escA(a)}</b>: ${l.map(escA).join(", ")}. ${via(a,ds)}.</p>`).join("")+`<p>${escA(regText())}</p><p class="dnote">Unlike other figures on this concept, the dashboard uses published data.</p>`
+   +`<details><summary>Series, periods and regional method for each measure</summary><div class="ms">${det}</div></details>`
+   +`<details><summary>Blanks, substitutions and caveats</summary><ul>${(E.missing||[]).concat(E.notes||[]).map(x=>`<li>${escA(x)}</li>`).join("")}</ul></details>`;
+  const grp={};E.metrics.forEach(m=>{const p=per(m.id);(grp[p]=grp[p]||[]).push(m.short);});
+  const sc=p=>{const y=(p.match(/\d{4}/)||["0"])[0],mo=(p.match(/[A-Z][a-z]{2} \d{4}/)||[""])[0].slice(0,3);return +y*13+(["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"].indexOf(mo)+1);};
+  $("dasof").innerHTML="Data as of "+Object.keys(grp).sort((a,b)=>sc(b)-sc(a)).map(p=>"<b>"+escA(p)+"</b> for "+grp[p].map(escA).join(", ").replace(/^(.)/,c=>c.toLowerCase())).join("; ")+". "+escA(E.source)+", "+ds+".";
+}
+
+/* Projects and foreign investment: optional window.ECON.announce */
+function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function okUrl(u){return typeof u==="string"&&/^https?:\/\//i.test(u.trim())?u.trim():null;}
+function nn(x){return typeof x==="number"&&isFinite(x)?x:null;}
+function fmUsd(v){return v>=1e5?"$"+Math.round(v/1e3)+" billion":v>=1e3?"$"+(v/1e3).toFixed(1)+" billion":"$"+Math.round(v)+" million";}
+function lnk(u,t){const x=okUrl(u);return x?`<a href="${esc(x)}" target="_blank" rel="noopener noreferrer">${esc(t)}<span class="sr"> (opens in a new tab)</span></a>`:esc(t);}
+function uniqSrc(list){const seen={},out=[];list.forEach(o=>{if(!o||!(o.source_name||o.source_url))return;const key=(o.source_name||"")+"|"+(o.source_url||"");if(seen[key])return;seen[key]=1;out.push(o);});return out;}
+function projInit(){
+  const box=$("dproj");if(!box)return;box.hidden=true;
+  const A=E&&E.announce;if(!A||typeof A!=="object")return;
+  try{
+    const an=(A.announced&&typeof A.announced==="object")?A.announced:{},fd=(A.fdi&&typeof A.fdi==="object")?A.fdi:{},gc=(A.govcup&&typeof A.govcup==="object")?A.govcup:{};
+    const byName=keys.slice().sort((a,b)=>nm(a).localeCompare(nm(b)));
+    const hasA=k=>an[k]&&(nn(an[k].capex_musd)!=null||nn(an[k].jobs)!=null);
+    const aKeys=byName.filter(hasA),aNone=byName.filter(k=>!hasA(k));
+    const mxC=Math.max(0,...aKeys.map(k=>nn(an[k].capex_musd)||0)),mxJ=Math.max(0,...aKeys.map(k=>nn(an[k].jobs)||0));
+    let shown=0;
+    const cellV=(lab,txt,w,cls)=>`<div class="dpv${cls||""}"><span class="pl">${lab}</span>${txt==null?`<span class="np">Not published</span>`:`<b>${txt}</b><div class="track" aria-hidden="true"><div class="fill" style="width:${w.toFixed(1)}%"></div></div>`}</div>`;
+    if(aKeys.length){shown++;
+      $("dpa").hidden=false;
+      $("dpa").innerHTML=`<div class="dtop"><h3>Announced capital investment and jobs</h3><span class="dm">Period shown under each name</span></div><div class="dpt" role="list" aria-label="Announced capital investment and jobs by state"><div class="hd">State and period</div><div class="hd">Announced capital investment</div><div class="hd">Announced jobs</div>`
+       +aKeys.map(k=>{const o=an[k],c=nn(o.capex_musd),j=nn(o.jobs),pj=nn(o.projects);
+         const meta=[pj!=null?fnum(pj)+" projects":"",o.source_name||o.source_url?"Source: "+lnk(o.source_url,o.source_name||"link"):""].filter(Boolean).join(". ");
+         const more=(o.scope||o.excerpt||o.note)?`<details><summary>Scope and source excerpt</summary>${o.scope?`<p>${esc(o.scope)}</p>`:""}${o.excerpt?`<p><q>${esc(o.excerpt)}</q></p>`:""}${o.note?`<p>${esc(o.note)}</p>`:""}</details>`:"";
+         const conf=o.confidence&&o.confidence!=="high"?`<span class="tg">Secondary source</span>`:"";
+         return `<div class="dpr" role="listitem" data-k="${k}"><div class="dpn">${esc(nm(k))}${conf}<small>${esc(o.period||"Period not stated")}</small></div>${cellV("Announced capital investment",c==null?null:fmUsd(c),mxC?c/mxC*100:0)}${cellV("Announced jobs",j==null?null:fnum(j),mxJ?j/mxJ*100:0," j")}<div class="dpx">${meta}${more}</div></div>`;}).join("")
+       +`</div><p class="dcap">Bar length is relative to the largest figure in each column and is a reading aid only. Each state counts announcements by its own rules and for its own period, so the bars should not be read as a ranking.</p>`
+       +(aNone.length?`<p class="pnone">Not published for ${aNone.map(nm).join(", ")}.</p>`:"");
+    }else $("dpa").hidden=true;
+    const fKeys=keys.filter(k=>fd[k]&&nn(fd[k].jobs)!=null).sort((a,b)=>fd[b].jobs-fd[a].jobs),fNone=keys.filter(k=>!fKeys.includes(k));
+    const gKeys=keys.filter(k=>gc[k]&&nn(gc[k].projects)!=null).sort((a,b)=>(nn(gc[a].rank)||999)-(nn(gc[b].rank)||999)||gc[b].projects-gc[a].projects),gNone=keys.filter(k=>!gKeys.includes(k));
+    const list=(arr,get,lab)=>`<ul class="prows" aria-label="${esc(lab)}">`+arr.map(k=>{const g=get(k);return `<li class="prow" data-k="${k}"><span>${esc(nm(k))}</span><span class="tr2" aria-hidden="true"><span class="fill" style="width:${g.w.toFixed(1)}%"></span></span><span class="pv">${g.v}<small>${esc(g.s)}</small></span></li>`;}).join("")+"</ul>";
+    if(fKeys.length){shown++;const mx=fd[fKeys[0]].jobs,yrs=[...new Set(fKeys.map(k=>fd[k].year).filter(y=>y!=null))];
+      $("dpb").hidden=false;
+      $("dpb").innerHTML=`<div class="dtop"><h3>Jobs at foreign-owned companies</h3><span class="dm">${yrs.length===1?esc(yrs[0]):"Year shown by each bar"}</span></div>`
+        +list(fKeys,k=>({v:fnum(fd[k].jobs),s:yrs.length===1?"":(fd[k].year!=null?String(fd[k].year):""),w:mx?fd[k].jobs/mx*100:0}),"Jobs at foreign-owned companies, ranked")
+        +`<p class="dcap">Ranked. Same measure and source for every state.</p>`+(fNone.length?`<p class="pnone">Not published for ${fNone.map(nm).join(", ")}.</p>`:"");
+    }else $("dpb").hidden=true;
+    if(gKeys.length){shown++;const mx=Math.max(...gKeys.map(k=>gc[k].projects)),yrs=[...new Set(gKeys.map(k=>gc[k].year).filter(y=>y!=null))];
+      $("dpc").hidden=false;
+      $("dpc").innerHTML=`<div class="dtop"><h3>Site Selection project counts</h3><span class="dm">${yrs.length===1?esc(yrs[0]):"Year shown by each bar"}</span></div>`
+        +list(gKeys,k=>({v:fnum(gc[k].projects),s:[nn(gc[k].rank)!=null?"Rank "+gc[k].rank:"",yrs.length===1?"":(gc[k].year!=null?String(gc[k].year):"")].filter(Boolean).join(", "),w:mx?gc[k].projects/mx*100:0}),"Site Selection project counts by state")
+        +`<p class="dcap">Projects and ranks as published by Site Selection magazine (Governor's Cup).</p>`+(gNone.length?`<p class="pnone">Not published for ${gNone.map(nm).join(", ")}.</p>`:"");
+    }else $("dpc").hidden=true;
+    $("dpg").classList.toggle("one",!(fKeys.length&&gKeys.length));$("dpg").hidden=!(fKeys.length||gKeys.length);
+    const sf=uniqSrc(fKeys.map(k=>fd[k])),sg=uniqSrc(gKeys.map(k=>gc[k]));
+    const ds=A.retrieved?new Date(A.retrieved+"T12:00:00"):null,dtx=ds&&!isNaN(ds)?ds.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}):(A.retrieved||"");
+    $("dpsrc").innerHTML=(sf.length?`<p><b>Foreign-owned jobs:</b> ${sf.map(o=>lnk(o.source_url,o.source_name||"Source")).join("; ")}.</p>`:"")+(sg.length?`<p><b>Project counts:</b> ${sg.map(o=>lnk(o.source_url,o.source_name||"Source")).join("; ")}.</p>`:"")+`<p>${aKeys.length?"Announced figures link to the publisher in each row. ":""}${dtx?"Collected "+esc(dtx)+".":""}</p>`;
+    if(!shown)return;
+    box.hidden=false;if(D.shown)box.classList.add("go");
+  }catch(err){console.warn("Projects panel skipped",err);box.hidden=true;}
 }
 
 /* Highlight, events, render */
 function paintHL(){const a=D.hv||D.hl;document.querySelectorAll("#dashboard [data-k]").forEach(e=>{e.classList.toggle("hl",e.dataset.k===a);if(e.classList.contains("dtile"))e.setAttribute("aria-pressed",e.dataset.k===D.hl);});readout();}
 function renderAll(){selUI();map();rank();trend();table();paintHL();}
-function dashShow(){if(D.shown)return;D.shown=true;document.querySelectorAll("#dashboard svg.dsv").forEach(s=>s.classList.add("go"));runKPI();
+function dashShow(){if(D.shown)return;D.shown=true;document.querySelectorAll("#dashboard svg.dsv").forEach(s=>s.classList.add("go"));runKPI();$("dproj").classList.add("go");
   if(D.tr&&!NOANIM){const W=+$("dtsvg").firstChild.getAttribute("width");tween("trend",650,t=>{const c=$("dclipr");if(c)c.setAttribute("width",W*t);});}}
 function dashInit(){
   const sec=$("dashboard"),nv=document.querySelector('nav a[href="#dashboard"]');if(!sec)return;if(!E){sec.hidden=true;if(nv)nv.hidden=true;return;}
   try{
     sec.hidden=false;
-    kpis();mapInit();pickUI();srcNote();renderAll();
+    kpis();mapInit();pickUI();srcNote();tabsUI();renderAll();projInit();
     sec.addEventListener("click",e=>{
       const cm=e.target.closest("#dsel [data-m]");if(cm){D.m=cm.dataset.m;renderAll();pickUI();return;}
       const vb=e.target.closest("#dview [data-v]");if(vb){D.view=vb.dataset.v;renderAll();return;}
@@ -799,15 +959,16 @@ function dashInit(){
       const pk=e.target.closest("#dpick [data-p]");if(pk){const k=pk.dataset.p,i=D.sel.indexOf(k);
         if(i>=0){D.sel.splice(i,1);$("dpickmsg").textContent="";}else if(D.sel.length>=4){$("dpickmsg").textContent="Four states at most. Remove one first.";return;}else{D.sel.push(k);$("dpickmsg").textContent="";}
         pickUI();trend();return;}
+      const tb=e.target.closest("#dtabs [data-c]");if(tb){D.tcat=tb.dataset.c;tabsUI();table();return;}
       const sb=e.target.closest("#dt [data-s]");if(sb){const c=sb.dataset.s;if(D.sort.c===c)D.sort.d*=-1;else D.sort={c,d:c==="name"?1:-1};table();return;}
       if(e.target.closest("#dcsv")){csv();return;}
-      const t=e.target.closest(".dtile,.drow,#dt tbody tr:not(.ref)");if(t&&t.dataset.k){D.hl=t.dataset.k;paintHL();}
+      const t=e.target.closest(".dtile,.drow,.prow,.dpr,#dt tbody tr:not(.ref)");if(t&&t.dataset.k){D.hl=t.dataset.k;paintHL();}
     });
-    sec.addEventListener("mouseover",e=>{const t=e.target.closest&&e.target.closest(".dtile,.drow,#dt tbody tr:not(.ref)");const k=t&&t.dataset.k;if(k!==D.hv){D.hv=k||null;paintHL();}});
+    sec.addEventListener("mouseover",e=>{const t=e.target.closest&&e.target.closest(".dtile,.drow,.prow,.dpr,#dt tbody tr:not(.ref)");const k=t&&t.dataset.k;if(k!==D.hv){D.hv=k||null;paintHL();}});
     sec.addEventListener("mouseleave",()=>{if(D.hv){D.hv=null;paintHL();}});
     let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{const w=$("drank").clientWidth;if(D.lastW!==w){D.lastW=w;rank();trend();paintHL();}},150);});
     D.lastW=$("drank").clientWidth;
-    if(NOANIM||!("IntersectionObserver" in window)){D.shown=true;document.querySelectorAll("#dashboard svg.dsv").forEach(s=>s.classList.add("go"));$("dkpis").classList.add("go");document.querySelectorAll("#dkpis b[data-m]").forEach(b=>b.textContent=fv(b.dataset.m,+b.dataset.v));}
+    if(NOANIM||!("IntersectionObserver" in window)){D.shown=true;$("dproj").classList.add("go");document.querySelectorAll("#dashboard svg.dsv").forEach(s=>s.classList.add("go"));$("dkpis").classList.add("go");document.querySelectorAll("#dkpis b[data-m]").forEach(b=>b.textContent=fv(b.dataset.m,+b.dataset.v));}
     else{const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();dashShow();}},{threshold:.12});io.observe(sec.querySelector(".dkpis"));}
   }catch(err){console.error("Dashboard failed",err);sec.hidden=true;if(nv)nv.hidden=true;}
 }
